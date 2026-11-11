@@ -31,3 +31,30 @@
   scrollbar-color: #d1d1d1 transparent;
   scrollbar-width: thin;
 }
+
+.banner-rotation-progress {
+  animation-name: banner-rotation-progress;
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+}
+
+.banner-carousel:hover .banner-rotation-progress,
+.banner-carousel:focus-within .banner-rotation-progress {
+  animation-play-state: paused;
+}
+
+@keyframes banner-rotation-progress {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .banner-rotation-progress {
+    animation-timing-function: steps(4, end);
+  }
+}
